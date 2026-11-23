@@ -483,6 +483,13 @@ a.sp-badge:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(6,
 .member-link{margin-top:18px;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--blue)}
 .member-link .icon{width:18px;height:18px;transition:transform .25s}
 .member:hover .member-link .icon{transform:translateX(4px)}
+.member{position:relative}
+.member-link{padding:8px 14px;margin-left:-14px;border-radius:999px;transition:background .25s,color .25s}
+.member-link::after{content:"";position:absolute;inset:0;border-radius:22px}
+.member:has(.member-link){cursor:pointer}
+.member:has(.member-link):hover .member-link,.member-link:hover,.member-link:focus-visible{background:var(--blue);color:#fff}
+.member .member-mark a{color:inherit;text-decoration:underline transparent;text-decoration-thickness:3px;text-underline-offset:6px;transition:text-decoration-color .25s}
+.member:hover .member-mark a{text-decoration-color:var(--blue)}
 
 /* About view (Về chúng tôi) */
 .about-view[hidden],#home-view[hidden]{display:none}
@@ -1014,7 +1021,7 @@ body.intro-on{overflow:hidden}
           <a href="#sp-insur" class="nav-sol" style="--pc:#6E3AA8;--pc2:#9B6BD6"><span class="nav-sol-ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><b>InsurTech</b><small>Bảo hiểm số</small></span></a>
           <a href="#sp-health" class="nav-sol" style="--pc:#E8604C;--pc2:#F2A93B"><span class="nav-sol-ic"><svg class="icon"><use href="#i-health"/></svg></span><span><b>AI Healthcare</b><small>Y tế thông minh</small></span></a>
           <a href="#sp-fintech" class="nav-sol" style="--pc:#1D5FC0;--pc2:#6E3AA8"><span class="nav-sol-ic"><svg class="icon"><use href="#i-wallet"/></svg></span><span><b>FinTech</b><small>Digital Assets</small></span></a>
-          <a href="#sp-agri" class="nav-sol" style="--pc:#23874A;--pc2:#7CBF3F"><span class="nav-sol-ic"><svg class="icon"><use href="#i-qr"/></svg></span><span><b>Smart Agriculture</b><small>Truy xuất nguồn gốc</small></span></a>
+          <a href="#sp-agri" class="nav-sol" style="--pc:#23874A;--pc2:#7CBF3F"><span class="nav-sol-ic"><svg class="icon"><use href="#i-qr"/></svg></span><span><b>Truy xuất nguồn gốc</b><small>Blockchain platform</small></span></a>
           <a href="#sp-ai" class="nav-sol" style="--pc:#0B7F7A;--pc2:#2F86D1"><span class="nav-sol-ic"><svg class="icon"><use href="#i-cpu"/></svg></span><span><b>AI Enterprise</b><small>AI cho doanh nghiệp</small></span></a>
         </div></div>
       </div>
@@ -1091,7 +1098,7 @@ body.intro-on{overflow:hidden}
       <button type="button" role="tab" class="sol-tab" id="st-insur" aria-controls="sp-insur" aria-selected="false" tabindex="-1" style="--pc:#6E3AA8;--pc2:#9B6BD6"><span class="sol-tab-ic"><svg class="icon"><use href="#i-shield"/></svg></span><span class="sol-tab-txt"><b>InsurTech</b><small>Bảo hiểm số</small></span><span class="sol-tab-num" aria-hidden="true">02</span></button>
       <button type="button" role="tab" class="sol-tab" id="st-health" aria-controls="sp-health" aria-selected="false" tabindex="-1" style="--pc:#E8604C;--pc2:#F2A93B"><span class="sol-tab-ic"><svg class="icon"><use href="#i-health"/></svg></span><span class="sol-tab-txt"><b>AI Healthcare</b><small>Y tế thông minh</small></span><span class="sol-tab-num" aria-hidden="true">03</span></button>
       <button type="button" role="tab" class="sol-tab" id="st-fintech" aria-controls="sp-fintech" aria-selected="false" tabindex="-1" style="--pc:#1D5FC0;--pc2:#6E3AA8"><span class="sol-tab-ic"><svg class="icon"><use href="#i-wallet"/></svg></span><span class="sol-tab-txt"><b>FinTech</b><small>Digital Assets</small></span><span class="sol-tab-num" aria-hidden="true">04</span></button>
-      <button type="button" role="tab" class="sol-tab" id="st-agri" aria-controls="sp-agri" aria-selected="false" tabindex="-1" style="--pc:#23874A;--pc2:#7CBF3F"><span class="sol-tab-ic"><svg class="icon"><use href="#i-qr"/></svg></span><span class="sol-tab-txt"><b>Smart Agriculture</b><small>Truy xuất nguồn gốc</small></span><span class="sol-tab-num" aria-hidden="true">05</span></button>
+      <button type="button" role="tab" class="sol-tab" id="st-agri" aria-controls="sp-agri" aria-selected="false" tabindex="-1" style="--pc:#23874A;--pc2:#7CBF3F"><span class="sol-tab-ic"><svg class="icon"><use href="#i-qr"/></svg></span><span class="sol-tab-txt"><b>Truy xuất nguồn gốc</b><small>Blockchain platform</small></span><span class="sol-tab-num" aria-hidden="true">05</span></button>
       <button type="button" role="tab" class="sol-tab" id="st-ai" aria-controls="sp-ai" aria-selected="false" tabindex="-1" style="--pc:#0B7F7A;--pc2:#2F86D1"><span class="sol-tab-ic"><svg class="icon"><use href="#i-cpu"/></svg></span><span class="sol-tab-txt"><b>AI Enterprise</b><small>AI cho doanh nghiệp</small></span><span class="sol-tab-num" aria-hidden="true">06</span></button>
     </div>
     <div class="sol-panels reveal d1">
@@ -1165,7 +1172,7 @@ body.intro-on{overflow:hidden}
   <g class="spin-r" style="transform-origin:140px 318px"><circle cx="140" cy="318" r="13" fill="none" stroke="#FFD36E" stroke-width="7" stroke-dasharray="4 4"/><circle cx="140" cy="318" r="9.5" class="g"/><circle cx="140" cy="318" r="3.5" class="pc-f"/></g>
   <path class="s o7" d="M440 70v14M433 77h14M196 312v12M190 318h12"/>
 </svg>
-          <span class="sp-badge"><svg class="icon"><use href="#i-network"/></svg>Miracorp</span>
+          <a class="sp-badge" href="https://miracorp.vn" target="_blank" rel="noopener" aria-label="Mở trang Miracorp.vn"><svg class="icon"><use href="#i-network"/></svg>Miracorp<svg class="icon sp-ext" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="sp-body">
           <span class="sp-kicker">Giải pháp 02</span>
@@ -1304,7 +1311,7 @@ body.intro-on{overflow:hidden}
         </div>
         <div class="sp-body">
           <span class="sp-kicker">Giải pháp 05</span>
-          <h3>Smart Agriculture &amp; Traceability</h3>
+          <h3>Truy xuất nguồn gốc – Blockchain platform</h3>
           <p class="sp-lead">Theo dõi minh bạch từ sản xuất đến người tiêu dùng bằng blockchain và dữ liệu.</p>
           <ul class="sp-feats">
             <li><i><svg class="icon"><use href="#i-qr"/></svg></i><div><h4>Truy xuất nguồn gốc</h4><p>Theo dõi hành trình sản phẩm từ sản xuất đến người tiêu dùng: nông sản, dược phẩm, hàng xuất khẩu.</p></div></li>
@@ -1490,9 +1497,10 @@ body.intro-on{overflow:hidden}
     </div>
     <div class="member-grid">
       <div class="member reveal">
-        <h3 class="member-mark">Miracorp</h3>
+        <h3 class="member-mark"><a href="https://miracorp.vn" target="_blank" rel="noopener">Miracorp</a></h3>
         <p>Đơn vị thuộc hệ sinh thái Miraway Group.</p>
         <div class="member-tags"><span>InsurTech</span><span>FinTech &amp; Digital Assets</span></div>
+        <a class="member-link" href="https://miracorp.vn" target="_blank" rel="noopener">miracorp.vn <svg class="icon"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="member reveal d1">
         <h3 class="member-mark"><a href="https://pionerwa.com" target="_blank" rel="noopener">Pione RWA</a></h3>
@@ -1581,7 +1589,7 @@ body.intro-on{overflow:hidden}
                   <option>InsurTech – Bảo hiểm số</option>
                   <option>AI Healthcare – Y tế thông minh</option>
                   <option>FinTech – Digital Assets</option>
-                  <option>Smart Agriculture – Truy xuất nguồn gốc</option>
+                  <option>Truy xuất nguồn gốc – Blockchain platform</option>
                   <option>AI Enterprise – AI cho doanh nghiệp</option>
                 </optgroup>
                 <optgroup label="Dịch vụ chính">
