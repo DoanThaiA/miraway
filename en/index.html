@@ -473,12 +473,12 @@ a.sp-badge:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(6,
 .member-grid>.member{flex:1 1 260px;max-width:360px}
 @media (min-width:961px){.member-grid>.member{flex:0 1 calc((100% - 49px)/3);max-width:none}}
 .member{display:flex;flex-direction:column;background:#fff;border-radius:22px;padding:30px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s,box-shadow .3s}
-.member:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1.5px var(--blue),var(--shadow)}
+.member:has(.member-link):hover,.member:has(.member-link):focus-within{transform:translateY(-6px);box-shadow:inset 0 0 0 1.5px var(--blue),var(--shadow)}
 .member-logo{height:56px;display:flex;align-items:center;margin-bottom:20px}
 .member-logo img{max-height:46px;width:auto}
 .member .member-mark{margin-bottom:12px;font-size:30px;font-weight:800;letter-spacing:-.01em;line-height:1.25;background:linear-gradient(90deg,var(--blue),#6E3AA8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .member h3{font-size:19px;font-weight:800;margin-bottom:8px}
-.member p{color:var(--muted);font-size:15px;flex:1}
+.member p{color:var(--muted);font-size:15px}
 .member-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .member-tags span{font-size:12.5px;font-weight:700;color:var(--blue);background:rgba(0,82,184,.07);padding:5px 11px;border-radius:999px;line-height:1.3}
 .member-link{margin-top:18px;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--blue)}
@@ -489,8 +489,12 @@ a.sp-badge:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(6,
 .member-link::after{content:"";position:absolute;inset:0;border-radius:22px}
 .member:has(.member-link){cursor:pointer}
 .member:has(.member-link):hover .member-link,.member-link:hover,.member-link:focus-visible{background:var(--blue);color:#fff}
-.member .member-mark a{color:inherit;text-decoration:underline transparent;text-decoration-thickness:3px;text-underline-offset:6px;transition:text-decoration-color .25s}
-.member:hover .member-mark a{text-decoration-color:var(--blue)}
+.member:has(.member-link):hover .member-mark,.member:has(.member-link):focus-within .member-mark{background-image:linear-gradient(90deg,#6E3AA8,#D93A4A)}
+/* Mouse: link appears on card hover. Touch screens: always visible. */
+@media (hover:hover){
+  .member-link{opacity:0;transition:opacity .25s,background .25s,color .25s}
+  .member:hover .member-link,.member:focus-within .member-link{opacity:1}
+}
 
 /* About view (Về chúng tôi) */
 .about-view[hidden],#home-view[hidden]{display:none}
@@ -1186,7 +1190,7 @@ body.intro-on{overflow:hidden}
             <li><i><svg class="icon"><use href="#i-link"/></svg></i><div><h4>Technology integration with financial services</h4><p>Connect seamlessly with the financial and insurance ecosystem for a consistent digital experience.</p></div></li>
           </ul>
           <div class="sp-foot">
-            <button type="button" class="btn btn-primary sp-cta" data-topic="InsurTech – Digital Insurance">Get a consultation <svg class="icon"><use href="#i-arrow"/></svg></button>
+            <a href="https://miracorp.vn" class="btn btn-primary sp-cta" target="_blank" rel="noopener">Get a consultation <svg class="icon"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
       </article>
@@ -1498,13 +1502,13 @@ body.intro-on{overflow:hidden}
     </div>
     <div class="member-grid">
       <div class="member reveal">
-        <h3 class="member-mark"><a href="https://miracorp.vn" target="_blank" rel="noopener">Miracorp</a></h3>
+        <h3 class="member-mark">Miracorp</h3>
         <p>A company in the Miraway Group ecosystem.</p>
         <div class="member-tags"><span>InsurTech</span><span>FinTech &amp; Digital Assets</span></div>
         <a class="member-link" href="https://miracorp.vn" target="_blank" rel="noopener">miracorp.vn <svg class="icon"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="member reveal d1">
-        <h3 class="member-mark"><a href="https://pionerwa.com" target="_blank" rel="noopener">Pione RWA</a></h3>
+        <h3 class="member-mark">Pione RWA</h3>
         <p>A company in the Miraway Group ecosystem.</p>
         <div class="member-tags"><span>RWA – Asset Tokenization</span></div>
         <a class="member-link" href="https://pionerwa.com" target="_blank" rel="noopener">pionerwa.com <svg class="icon"><use href="#i-arrow"/></svg></a>
@@ -1515,7 +1519,7 @@ body.intro-on{overflow:hidden}
         <div class="member-tags"><span>AI Healthcare</span></div>
       </div>
       <div class="member reveal d3">
-        <h3 class="member-mark"><a href="https://tracera.vn" target="_blank" rel="noopener">Tracera</a></h3>
+        <h3 class="member-mark">Tracera</h3>
         <p>A company in the Miraway Group ecosystem.</p>
         <div class="member-tags"><span>Traceability</span><span>Smart Agriculture</span></div>
         <a class="member-link" href="https://tracera.vn" target="_blank" rel="noopener">tracera.vn <svg class="icon"><use href="#i-arrow"/></svg></a>
